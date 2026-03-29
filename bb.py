@@ -42,7 +42,7 @@ def set_background(image_file):
 # --- 2. SAYFA AYARLARI ---
 st.set_page_config(page_title="30 Mart: Asaletim", page_icon="🌹")
 
-# --- 3. PREMIUM MOBİL CSS ---
+# --- 3. PREMIUM MOBİL CSS (GÜNCELLENDİ) ---
 st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Great+Vibes&display=swap');
@@ -52,20 +52,32 @@ st.markdown("""
         font-size: 45px; text-shadow: 2px 2px 8px #000; margin-bottom: 25px;
     }
     
+    /* Masaüstü Şiir Kutusu */
     .siir-box { 
         font-family: 'Playfair Display', serif; 
         color: #ffffff; 
-        font-size: 28px; 
+        font-size: 26px; 
         text-align: center; 
-        line-height: 2.0; 
+        line-height: 1.8; 
         padding: 25px; 
         font-style: italic;
         font-weight: 600; 
         text-shadow: 2px 2px 10px #000; 
         background-color: rgba(0, 0, 0, 0.65); 
         border-radius: 20px;
-        letter-spacing: 1px; 
-        word-wrap: break-word;
+        letter-spacing: 0.5px;
+    }
+
+    /* MOBİL ÖZEL AYAR: Ekran 768px'den küçükse burası çalışır */
+    @media only screen and (max-width: 768px) {
+        .siir-box {
+            font-size: 17px !important; /* Yazıyı mısralar sığacak kadar küçültür */
+            line-height: 1.6 !important;
+            padding: 15px !important;
+        }
+        .romantic-title {
+            font-size: 32px !important; /* Başlığı da biraz küçültür */
+        }
     }
 
     .report-box { background-color: rgba(255, 215, 0, 0.15); border: 2px solid #FFD700; border-radius: 15px; padding: 20px; color: white; font-size: 19px; text-align: center; line-height: 1.6; }
@@ -98,7 +110,6 @@ elif st.session_state.asama == 'anilar':
     if ani <= 4:
         st.image(current_img if os.path.exists(current_img) else 'biz_arkaplan.jpg', use_container_width=True)
         
-        # Senin istediğin o özel etiketler burada kanka
         labels = [
             "Hayranlık duyduğun yanım",
             "Beni kendine bağlayan özelliğim",
@@ -123,7 +134,6 @@ elif st.session_state.asama == 'anilar':
         cevap = st.radio("", options[ani-1], key=f"radio_{ani}")
         
         if st.button("DEVAM ET ✨" if ani < 4 else "ŞİİRİME ULAŞ 🌹"):
-            # Tercihleri cümle yapısıyla kaydediyoruz kanka
             st.session_state.cevaplar.append(f"📌 <b>{labels[ani-1]}:</b> {cevap}")
             if ani < 4:
                 st.session_state.ani_no += 1
@@ -171,7 +181,6 @@ elif st.session_state.asama == 'final':
     set_background('biz_arkaplan.jpg')
     st.balloons()
     st.markdown("<h1 class='romantic-title'>Seni Seviyorum sevgilim !</h1>", unsafe_allow_html=True)
-    # Rapor artık senin istediğin etiketlerle geliyor kanka
     st.markdown("<div class='report-box'>✨ <b>Senin Tercihlerin, Benim Dünyam:</b><br><br>" + 
                 "<br>".join(st.session_state.cevaplar) + "</div>", unsafe_allow_html=True)
     st.markdown("<div style='color:#FFD700; text-align:center; font-size:18px; border:1px dashed #FFD700; padding:15px; margin-top:20px;'>📸 Sonuçların ekran görüntüsünü sevgiline atmaya ne dersin?</div>", unsafe_allow_html=True)
